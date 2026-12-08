@@ -1013,46 +1013,42 @@ function Blog({ lang }) {
 // ─── Popup ───────────────────────────────────────────────────────
 function Popup({ lang }) {
   const [visible, setVisible] = useState(false);
-  const [email, setEmail] = useState('');
-  const [sent, setSent] = useState(false);
+  const [y, setY] = useState(2027);
   useEffect(() => {
-    const seen = localStorage.getItem('ism_popup_seen');
-    if (!seen) { const t = setTimeout(() => setVisible(true), 5000); return () => clearTimeout(t); }
+    const n = new Date(); let a = n.getFullYear(); if (n > new Date(a, 3, 16)) a++; setY(a);
+    let seen = null; try { seen = localStorage.getItem('ism_promo_seen'); } catch (e) {}
+    if (!seen) { const t = setTimeout(() => setVisible(true), 8000); return () => clearTimeout(t); }
   }, []);
-  const close = () => { setVisible(false); localStorage.setItem('ism_popup_seen', '1'); };
-  const submit = (e) => { e.preventDefault(); setSent(true); setTimeout(close, 2500);
-    fetch('/api/contact', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ nombre:'(popup)', email, mensaje:'Solicitud de consulta gratuita desde el popup' }) }).catch(()=>{}); };
+  const close = () => { setVisible(false); try { localStorage.setItem('ism_promo_seen', '1'); } catch (e) {} };
+  useEffect(() => {
+    if (!visible) return;
+    const h = e => { if (e.key === 'Escape') close(); };
+    window.addEventListener('keydown', h);
+    return () => window.removeEventListener('keydown', h);
+  }, [visible]);
   if (!visible) return null;
   const t = lang === 'es' ? {
-    title:'¡Consulta gratuita!', sub:'Hable con un asesor hoy mismo', body:'Deje su correo y le contactamos en menos de 24 horas para resolver sus dudas sin costo.',
-    ph:'Su correo electrónico', btn:'Quiero mi consulta gratuita', skip:'No, gracias', ok:'¡Listo! Le contactaremos pronto.'
+    title:'Bienvenido. Un regalo de ISM Consulting Services.', sub:'Somos sus aliados. Para empezar con el pie derecho, 5% de descuento en su primer servicio.',
+    btn:'Quiero mi 5%', skip:'No, gracias', msg:'Hola, quiero mi 5% de descuento de bienvenida.',
+    fine:'Válido para nuevos clientes hasta el 15 de abril de {y}. Aplica a nuestros honorarios.', terms:'Ver condiciones', close:'Cerrar'
   } : {
-    title:'Free consultation!', sub:'Speak with an advisor today', body:'Leave your email and we\'ll contact you within 24 hours to answer your questions at no cost.',
-    ph:'Your email address', btn:'I want my free consultation', skip:'No thanks', ok:'Done! We\'ll contact you soon.'
+    title:'Welcome. A gift from ISM Consulting Services.', sub:'We are your allies. To get off on the right foot, 5% off your first service.',
+    btn:'I want my 5%', skip:'No, thanks', msg:'Hi, I would like my 5% welcome discount.',
+    fine:'Valid for new clients until April 15, {y}. Applies to our professional fees.', terms:'See terms', close:'Close'
   };
   return (
     <div className="popup-backdrop" onClick={e => { if (e.target === e.currentTarget) close(); }}>
-      <div className="popup-box">
-        <button className="popup-close" aria-label="Cerrar" onClick={close}>✕</button>
+      <div className="popup-box" role="dialog" aria-modal="true" aria-label={t.title}>
+        <button className="popup-close" aria-label={t.close} onClick={close}>✕</button>
         <div className="popup-header">
-          <div style={{fontSize:'2.5rem',marginBottom:'12px'}}>🎁</div>
+          <div style={{fontSize:'3.4rem',fontWeight:700,letterSpacing:'-0.04em',color:'#fff',lineHeight:1,marginBottom:'14px'}}>5%</div>
           <h2>{t.title}</h2>
           <p>{t.sub}</p>
         </div>
         <div className="popup-body">
-          {sent ? (
-            <div style={{textAlign:'center',padding:'20px 0'}}>
-              <div style={{fontSize:'3rem',marginBottom:'16px'}}>✅</div>
-              <p style={{color:'var(--navy)',fontWeight:'600',fontSize:'16px'}}>{t.ok}</p>
-            </div>
-          ) : (
-            <form onSubmit={submit}>
-              <p>{t.body}</p>
-              <input className="popup-input" aria-label="Email" type="email" placeholder={t.ph} value={email} onChange={e=>setEmail(e.target.value)} required />
-              <button type="submit" className="btn-primary" style={{width:'100%',justifyContent:'center',fontSize:'15px'}}>{t.btn}</button>
-              <button type="button" className="popup-skip" onClick={close}>{t.skip}</button>
-            </form>
-          )}
+          <a href={waLink(t.msg)} target="_blank" rel="noopener" onClick={close} className="btn-primary" style={{width:'100%',justifyContent:'center',fontSize:'15px'}}>{t.btn}</a>
+          <button type="button" className="popup-skip" onClick={close}>{t.skip}</button>
+          <p style={{fontSize:'12px',marginTop:'16px',marginBottom:0,textAlign:'center'}}>{t.fine.replace('{y}', y)} <a href="/promocion.html" style={{color:'inherit',textDecoration:'underline'}}>{t.terms}</a></p>
         </div>
       </div>
     </div>
