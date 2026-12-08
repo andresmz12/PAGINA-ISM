@@ -11,6 +11,7 @@ import { SERVICES } from '../src/services.mjs';
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const SITE = 'https://ismconsultores.com';
 const WA = 'https://wa.me/13124989026';
+const FB = 'https://www.facebook.com/profile.php?id=61564613213034';
 const p = (...a) => path.join(ROOT, ...a);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const slugify = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -94,13 +95,13 @@ ${ld.map(o => `<script type="application/ld+json">${JSON.stringify(o)}</script>`
 ${body}
 <footer><div class="in">
   <div><strong style="color:#fff">ISM Consulting Services</strong><br>Chicago, IL · <a href="mailto:Info@ismconsultores.com">Info@ismconsultores.com</a> · <a href="tel:+13124989026">+1 (312) 498-9026</a></div>
-  <div><a href="/">${u.home}</a> · <a href="${base(lang)}">${u.blog}</a> · <a href="/privacidad.html">${u.privacy}</a></div>
+  <div><a href="/">${u.home}</a> · <a href="${base(lang)}">${u.blog}</a> · <a href="/privacidad.html">${u.privacy}</a> · <a href="${FB}" target="_blank" rel="noopener me">Facebook</a></div>
 </div><p class="fine">© 2026 ISM Consulting Services. ${u.rights} ${u.disc}</p></footer>
 <a class="wa" href="${WA}" target="_blank" rel="noopener" aria-label="WhatsApp">${WA_ICON}</a>
 </body></html>`;
 }
 
-const org = { '@type': 'Organization', name: 'ISM Consulting Services', url: SITE, logo: { '@type': 'ImageObject', url: SITE + '/logo.jpeg' } };
+const org = { '@type': 'Organization', name: 'ISM Consulting Services', url: SITE, sameAs: [FB], logo: { '@type': 'ImageObject', url: SITE + '/logo.jpeg' } };
 const imgAbs = i => SITE + '/' + i;
 const cardHtml = (a, lang, feat = false) => `<a class="card${feat ? ' feat' : ''}" href="${base(lang)}${a.slug}" data-cat="${esc(a.catKey)}">
   <div class="im"><img src="/${a.img}" alt="" width="800" height="450" loading="${feat ? 'eager' : 'lazy'}" decoding="async"></div>

@@ -890,6 +890,7 @@ function Footer({ c }) {
         <div className="footer-brand">
           <img loading="lazy" decoding="async" src={window.__resources && window.__resources.logo || "logo.jpeg"} alt="ISM Consulting Services" className="footer-logo-img" width="52" height="52" />
           <p>{c.desc}</p>
+          <a href="https://www.facebook.com/profile.php?id=61564613213034" target="_blank" rel="noopener me" className="footer-social" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.5-3.3h-3.3V8.4c0-1 .4-1.7 1.8-1.7h1.6V3.7c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.8H7.7v3.3h2.8V22h3z"/></svg> Facebook</a>
         </div>
         <div className="footer-col">
           <h3>{c.nav}</h3>
