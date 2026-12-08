@@ -196,7 +196,7 @@ for (const lang of ['es', 'en']) {
   ${sv.faq.length ? `<section class="svc-sec faq"><h2>${t.faq}</h2>${sv.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>` : ''}
   <section class="svc-end"><p>${t.ctaP}</p><div class="cta-row"><a class="btn" href="${WA}" target="_blank" rel="noopener">${t.free}</a><a class="btn out" href="tel:+13124989026">${t.call}</a></div></section>
 </div></main>`;
-    writeFile(sbase(lang).slice(1) + sv.slug + '.html', layout({ lang, title: `${sv.title} | ISM Consulting Services`, desc: sv.desc, canonical: url, alt: altUrl, body, current: 'services',
+    writeFile(sbase(lang).slice(1) + sv.slug + '.html', layout({ lang, title: sv.seoTitle || `${sv.title} | ISM Consulting Services`, desc: sv.desc, canonical: url, alt: altUrl, body, current: 'services',
       ld: [{ '@context': 'https://schema.org', '@type': 'Service', name: sv.schema, serviceType: sv.schema, description: sv.desc, url, areaServed: { '@type': 'Country', name: 'United States' },
           availableLanguage: ['Spanish', 'English'], provider: { '@type': 'AccountingService', name: 'ISM Consulting Services', url: SITE, telephone: '+1-312-498-9026', email: 'Info@ismconsultores.com', address: { '@type': 'PostalAddress', addressLocality: 'Chicago', addressRegion: 'IL', addressCountry: 'US' } } },
         ...(sv.faq.length ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: sv.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] : []),

@@ -4,6 +4,7 @@ es: [
 {
   slug: 'preparacion-de-impuestos', key: 'taxes', name: 'Preparación de impuestos', schema: 'Preparación de impuestos',
   title: 'Preparación de impuestos',
+  seoTitle: 'Preparación de impuestos en español, 100% en línea | ISM',
   desc: 'Preparamos y presentamos su declaración de impuestos ante el IRS. Atención en español desde Chicago, 100% en línea.',
   lead: 'Presentamos su declaración de impuestos ante el IRS de forma correcta y a tiempo, y nos aseguramos de que todo esté en orden para que evite problemas con el fisco.',
   includes: [
@@ -22,6 +23,7 @@ es: [
 {
   slug: 'formacion-de-llc', key: 'llc', name: 'Formación de LLC', schema: 'Formación de LLC',
   title: 'Formación de LLC',
+  seoTitle: 'Formación de LLC en español, 100% en línea | ISM',
   desc: 'Le orientamos en la formación de su LLC según las necesidades de su negocio. En español y 100% en línea.',
   lead: 'Le orientamos en el proceso de formación de LLC según las necesidades de su negocio y le explicamos sus opciones para que tome la mejor decisión para su empresa.',
   includes: [
@@ -38,6 +40,7 @@ es: [
 {
   slug: 'contabilidad', key: 'accounting', name: 'Contabilidad integral', schema: 'Contabilidad para pequeños negocios',
   title: 'Contabilidad integral',
+  seoTitle: 'Contabilidad para negocios en español, en línea | ISM',
   desc: 'Llevamos la contabilidad de su negocio: registro de ingresos y egresos, clasificación de gastos y estados financieros. Mensual, trimestral o anual.',
   lead: 'Llevamos su contabilidad completa, mensual, trimestral o anual, con un registro detallado de ingresos y egresos y estados financieros claros para que siempre sepa cómo va su negocio.',
   includes: [
@@ -54,6 +57,7 @@ en: [
 {
   slug: 'tax-preparation', key: 'taxes', name: 'Tax preparation', schema: 'Tax preparation',
   title: 'Tax preparation',
+  seoTitle: 'Tax preparation in Spanish, 100% online | ISM',
   desc: 'We prepare and file your tax return with the IRS. Service in Spanish from Chicago, 100% online.',
   lead: 'We file your tax return with the IRS correctly and on time, and we make sure everything is in order so you avoid issues with the IRS.',
   includes: [
@@ -72,6 +76,7 @@ en: [
 {
   slug: 'llc-formation', key: 'llc', name: 'LLC formation', schema: 'LLC formation',
   title: 'LLC formation',
+  seoTitle: 'LLC formation in Spanish, 100% online | ISM',
   desc: 'We guide you through forming your LLC based on your business needs. In Spanish and 100% online.',
   lead: 'We guide you through the LLC formation process based on your business needs and explain your options so you can make the best decision for your company.',
   includes: [
@@ -88,6 +93,7 @@ en: [
 {
   slug: 'accounting', key: 'accounting', name: 'Full-service accounting', schema: 'Small business accounting',
   title: 'Full-service accounting',
+  seoTitle: 'Small business accounting in Spanish, online | ISM',
   desc: 'We keep your business books: income and expense records, expense classification and financial statements. Monthly, quarterly or annual.',
   lead: 'We manage your complete accounting, monthly, quarterly or annual, with detailed income and expense records and clear financial statements so you always know how your business is doing.',
   includes: [
