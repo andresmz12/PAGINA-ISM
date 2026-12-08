@@ -451,6 +451,51 @@ function Hero({ c }) {
   );
 }
 
+// ─── Temporada de impuestos: franja superior + bloque ───────────
+const SEASON = {
+  es: { long:'Esta temporada de impuestos, ISM Consulting Services es su aliado. Revisamos su caso antes de empezar, para que declare con seguridad.', short:'Temporada de impuestos: somos sus aliados.', cta:'Quiero mi revisión previa',
+        title:'Somos sus aliados en esta temporada de impuestos.', text:'Antes de presentar nada, hacemos una revisión previa de su situación. Así llega a abril con tranquilidad y no con sorpresas.', eyebrow:'Temporada de impuestos', deadline:'Fecha límite habitual: 15 de abril de {y}',
+        msg:'Hola, quiero mi revisión previa para la temporada de impuestos.', close:'Cerrar aviso' },
+  en: { long:'This tax season, ISM Consulting Services is your ally. We review your case before we start, so you can file with confidence.', short:'Tax season: we are your allies.', cta:'I want my pre-review',
+        title:'We are your allies this tax season.', text:'Before filing anything, we do a pre-review of your situation. That way you reach April with peace of mind, not surprises.', eyebrow:'Tax season', deadline:'Usual deadline: April 15, {y}',
+        msg:'Hi, I would like my pre-review for tax season.', close:'Close notice' }
+};
+const waLink = m => 'https://wa.me/13124989026?text=' + encodeURIComponent(m);
+
+function SeasonBar({ lang }) {
+  const t = SEASON[lang];
+  const [open, setOpen] = useState(true);
+  useEffect(() => { try { if (localStorage.getItem('ism_bar') === '0') { setOpen(false); document.documentElement.style.setProperty('--bar-h', '0px'); } } catch (e) {} }, []);
+  const close = () => { setOpen(false); document.documentElement.style.setProperty('--bar-h', '0px'); try { localStorage.setItem('ism_bar', '0'); } catch (e) {} };
+  if (!open) return null;
+  return (
+    <div className="season-bar" role="region" aria-label={t.eyebrow}>
+      <p><span className="sb-long">{t.long}</span><span className="sb-short">{t.short}</span></p>
+      <a href={waLink(t.msg)} target="_blank" rel="noopener">{t.cta} →</a>
+      <button type="button" aria-label={t.close} onClick={close}>✕</button>
+    </div>
+  );
+}
+
+function SeasonBlock({ lang }) {
+  const t = SEASON[lang];
+  const [y, setY] = useState(2027);
+  useEffect(() => { const n = new Date(); let a = n.getFullYear(); if (n > new Date(a, 3, 16)) a++; setY(a); }, []);
+  return (
+    <section className="season-block" id="temporada">
+      <div className="reveal">
+        <div className="eyebrow">{t.eyebrow} {y - 1}–{String(y).slice(2)}</div>
+        <h2>{t.title}</h2>
+        <p>{t.text}</p>
+      </div>
+      <div className="season-cta reveal">
+        <a href={waLink(t.msg)} target="_blank" rel="noopener" className="btn-primary">{t.cta}</a>
+        <span>{t.deadline.replace('{y}', y)}</span>
+      </div>
+    </section>
+  );
+}
+
 // ─── Trust Bar ──────────────────────────────────────────────────
 function TrustBar({ c }) {
   return (
@@ -1059,10 +1104,12 @@ function App() {
 
   return (
     <>
+      <SeasonBar lang={lang} />
       <Navbar lang={lang} setLang={setLang} c={c.nav} />
       <main>
       <Hero c={c.hero} />
       <TrustBar c={c.trust} />
+      <SeasonBlock lang={lang} />
       <CounterSection lang={lang} />
       <Services c={c.services} />
       <ImgStrip c={c.imgStrip} />
