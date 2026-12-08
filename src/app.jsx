@@ -442,9 +442,6 @@ function Hero({ c }) {
           <a href="#servicios" className="btn-outline">{c.cta2}</a>
         </div>
         <div className="hero-notice">{c.notice.replace('{y}', y).replace('{d}', taxDay(y))}</div>
-        <div className="hero-proof">
-          {[c.s1l,c.s2l,c.s3l].map(l=><span key={l}>{l}</span>)}
-        </div>
       </div>
       <div className="hero-right">
         <img fetchpriority="high" decoding="async" width="900" height="1100" src="img/292203-900x1100.webp" alt="Oficina profesional" style={{width:'100%',height:'100%',objectFit:'cover'}} />
@@ -452,9 +449,6 @@ function Hero({ c }) {
         <div className="hero-card">
           <div className="hero-card-icon">24h</div>
           <div><strong>{c.card}</strong><span>{c.cardSub}</span></div>
-        </div>
-        <div className="hero-badge">
-          <span>{c.badgeSub}</span>
         </div>
       </div>
     </section>
@@ -991,7 +985,7 @@ function Blog({ lang }) {
         <h2>{title}</h2>
       </div>
       <div className="blog-grid">
-        <a className="blog-featured reveal-l" href={base + feat.slug} style={{textDecoration:'none',color:'inherit',display:'block'}}>
+        <a className="blog-featured reveal-l" href={base + feat.slug} style={{textDecoration:'none',color:'inherit'}}>
           <div className="blog-featured-img"><img loading="lazy" decoding="async" width="800" height="400" src={feat.img} alt="" /></div>
           <div className="blog-featured-body">
             <div className="blog-cat">{feat.cat}</div>
