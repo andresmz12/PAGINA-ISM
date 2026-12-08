@@ -52,6 +52,9 @@ function contact(req, res) {
   });
 }
 http.createServer((req, res) => {
+  // www -> dominio principal (301), para no tener dos versiones del sitio
+  const host = (req.headers['x-forwarded-host'] || req.headers.host || '').toLowerCase();
+  if (host === 'www.ismconsultores.com') { res.writeHead(301, { Location: 'https://ismconsultores.com' + req.url }); return res.end(); }
   if (req.method === 'POST' && req.url === '/api/contact') return contact(req, res);
   let rel = decodeURIComponent(req.url.split('?')[0]).replace(/^\/+/, '') || 'index.html';
   const clean = rel.replace(/\/$/, '');
