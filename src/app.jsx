@@ -28,7 +28,7 @@ const C = {
       cta1:'Consulta gratuita', cta2:'Conocer servicios',
       s1l:'Firma con sede en Chicago', s2l:'Clientes en 15 estados', s3l:'Trámites 100% en línea',
       card:'Respuesta garantizada', cardSub:'en menos de 24 horas',
-      badge:'', badgeSub:'Atención en español e inglés', notice:'Fecha límite habitual para declarar impuestos: 15 de abril de {y}'
+      badge:'', badgeSub:'Atención en español e inglés', notice:'Fecha límite para declarar impuestos: {d} de abril de {y}'
     },
     trust: ['Taxes · IRS', 'Contabilidad', 'Formación LLC', 'Número ITIN', 'Apps a la medida'],
     services: {
@@ -205,7 +205,7 @@ const C = {
       cta1:'Free consultation', cta2:'View services',
       s1l:'Chicago-based firm', s2l:'Clients in 15 states', s3l:'Filings 100% online',
       card:'Guaranteed response', cardSub:'within 24 hours',
-      badge:'', badgeSub:'Service in Spanish', notice:'Usual tax filing deadline: April 15, {y}'
+      badge:'', badgeSub:'Service in Spanish', notice:'Tax filing deadline: April {d}, {y}'
     },
     trust: ['Taxes · IRS', 'Accounting', 'LLC Formation', 'ITIN Number', 'Custom Apps'],
     services: {
@@ -416,6 +416,16 @@ function Navbar({ lang, setLang, c }) {
 }
 
 // ─── Hero ───────────────────────────────────────────────────────
+// Día de abril de la fecha límite federal del año y (15, o el siguiente día hábil)
+function taxDay(y) {
+  const dow = d => new Date(y, 3, d).getDay();           // 0 = domingo, 6 = sábado
+  let holiday = 0;                                        // feriado de DC (16 de abril), observado viernes o lunes
+  if (dow(16) === 6) holiday = 15; else if (dow(16) === 0) holiday = 17; else holiday = 16;
+  let d = 15;
+  while (dow(d) === 0 || dow(d) === 6 || d === holiday) d++;
+  return d;
+}
+
 function Hero({ c }) {
   const [y, setY] = useState(2027);
   useEffect(() => { const n = new Date(); let a = n.getFullYear(); if (n > new Date(a, 3, 16)) a++; setY(a); }, []);
@@ -431,7 +441,7 @@ function Hero({ c }) {
           <a href="https://wa.me/13124989026" target="_blank" rel="noopener" className="btn-primary">{c.cta1}</a>
           <a href="#servicios" className="btn-outline">{c.cta2}</a>
         </div>
-        <div className="hero-notice">{c.notice.replace('{y}', y)}</div>
+        <div className="hero-notice">{c.notice.replace('{y}', y).replace('{d}', taxDay(y))}</div>
         <div className="hero-proof">
           {[c.s1l,c.s2l,c.s3l].map(l=><span key={l}>{l}</span>)}
         </div>
@@ -454,10 +464,10 @@ function Hero({ c }) {
 // ─── Temporada de impuestos: franja superior + bloque ───────────
 const SEASON = {
   es: { long:'Esta temporada de impuestos, ISM Consulting Services es su aliado. Revisamos su caso antes de empezar, para que declare con seguridad.', short:'Temporada de impuestos: somos sus aliados.', cta:'Quiero mi revisión previa',
-        title:'Somos sus aliados en esta temporada de impuestos.', text:'Antes de presentar nada, hacemos una revisión previa de su situación. Así llega a abril con tranquilidad y no con sorpresas.', eyebrow:'Temporada de impuestos', deadline:'Fecha límite habitual: 15 de abril de {y}',
+        title:'Somos sus aliados en esta temporada de impuestos.', text:'Antes de presentar nada, hacemos una revisión previa de su situación. Así llega a abril con tranquilidad y no con sorpresas.', eyebrow:'Temporada de impuestos', deadline:'Fecha límite para declarar: {d} de abril de {y}',
         msg:'Hola, quiero mi revisión previa para la temporada de impuestos.', close:'Cerrar aviso' },
   en: { long:'This tax season, ISM Consulting Services is your ally. We review your case before we start, so you can file with confidence.', short:'Tax season: we are your allies.', cta:'I want my pre-review',
-        title:'We are your allies this tax season.', text:'Before filing anything, we do a pre-review of your situation. That way you reach April with peace of mind, not surprises.', eyebrow:'Tax season', deadline:'Usual deadline: April 15, {y}',
+        title:'We are your allies this tax season.', text:'Before filing anything, we do a pre-review of your situation. That way you reach April with peace of mind, not surprises.', eyebrow:'Tax season', deadline:'Filing deadline: April {d}, {y}',
         msg:'Hi, I would like my pre-review for tax season.', close:'Close notice' }
 };
 const waLink = m => 'https://wa.me/13124989026?text=' + encodeURIComponent(m);
@@ -490,7 +500,7 @@ function SeasonBlock({ lang }) {
       </div>
       <div className="season-cta reveal">
         <a href={waLink(t.msg)} target="_blank" rel="noopener" className="btn-primary">{t.cta}</a>
-        <span>{t.deadline.replace('{y}', y)}</span>
+        <span>{t.deadline.replace('{y}', y).replace('{d}', taxDay(y))}</span>
       </div>
     </section>
   );
